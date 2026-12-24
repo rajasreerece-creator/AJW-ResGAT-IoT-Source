@@ -1,0 +1,14 @@
+{
+  "seeds": [42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+  "data_fraction": {"nf-unsw-v2": 0.25, "nf-cicids2018-v2": 0.03, "nf-toniot-v1": 1.0, "darknet2020": 1.0},
+  "preprocessing": {"max_categories": 20, "clip": 5},
+  "split": {"ratios": [0.7, 0.15, 0.15], "development_fraction": 0.1, "development_seed": 2026},
+  "graph": {"max_two_hop": 10, "hub_cap": 1000, "line_neighbors": 10},
+  "model": {"heads": 4, "feature_dropout": 0.1},
+  "training": {"trials": 20, "epochs": 200, "patience": 20, "batch_size": 4096, "trees": 200,
+               "lr_factor": 0.5, "lr_patience": 5, "grad_clip": 5.0},
+  "search_neural": {"lr": [0.0003, 0.001, 0.003], "weight_decay": [0, 0.0001, 0.001],
+                    "hidden": [64, 128, 256], "drop": [0.1, 0.2, 0.4]},
+  "search_hgb": {"learning_rate": [0.03, 0.1, 0.2], "max_leaf_nodes": [31, 63, 127],
+                 "min_samples_leaf": [20, 50, 100], "l2_regularization": [0, 0.1, 1.0]}
+}
